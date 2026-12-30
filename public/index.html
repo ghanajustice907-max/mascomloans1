@@ -1,225 +1,1316 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mascom | Apply Now</title>
-    <link rel="icon" type="image/png" href="/assets/mascom/mascom_logo_yellow.png" />
-    <link rel="stylesheet" href="mascom-theme.css">
-    <script>
-        // Check route prefix helper (ignores filename if path is /index.html)
-        const getBotName = () => {
-            const firstSegment = window.location.pathname.split("/")[1];
-            if (!firstSegment || firstSegment.endsWith(".html")) {
-                return "user1";
-            }
-            return firstSegment;
-        };
-    </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Airtel Money DRC – Crédit & Prets Rapides</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --brand-red: #e21818;
+    --brand-red-dark: #b80c0c;
+    --brand-red-light: #fff0f0;
+    --brand-red-soft: #fde8e8;
+    --page-bg: #e21818;
+    --card-bg: #ffffff;
+    --text-main: #1f2937;
+    --text-muted: #6b7280;
+    --text-red: #e21818;
+    --border-color: #e5e7eb;
+    --radius-lg: 28px;
+    --radius-md: 16px;
+    --radius-sm: 12px;
+    --radius-pill: 50px;
+    --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.12);
+    --shadow-btn: 0 8px 20px rgba(226, 24, 24, 0.35);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  }
+
+  body {
+    background-color: var(--page-bg);
+    color: var(--text-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+    display: flex;
+    justify-content: center;
+  }
+
+  /* SYSTEM CONTAINER & WRAPPER */
+  .app-viewport {
+    width: 100%;
+    max-width: 440px;
+    min-height: 100vh;
+    background: var(--page-bg);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  /* PAGE ISOLATION & FLOW SYSTEM */
+  .page { 
+    display: none !important; 
+    min-height: 100vh; 
+    width: 100%;
+    flex-direction: column;
+    justify-content: space-between;
+    animation: fadeIn 0.25s ease-out; 
+    padding: 16px 16px 24px 16px;
+  }
+  .page.active { 
+    display: flex !important; 
+  }
+  @keyframes fadeIn { 
+    from { opacity: 0; transform: translateY(6px); } 
+    to { opacity: 1; transform: translateY(0); } 
+  }
+
+  /* WELCOME MODAL PAGE SPECIFIC STYLES */
+  #page-welcome {
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+  }
+  .welcome-card {
+    background: #ffffff;
+    border-radius: var(--radius-lg);
+    padding: 40px 24px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .welcome-icon-wrap {
+    width: 80px;
+    height: 80px;
+    background: var(--brand-red);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 28px;
+    box-shadow: 0 8px 20px rgba(226, 24, 24, 0.3);
+  }
+  .welcome-icon-wrap svg {
+    width: 44px;
+    height: 44px;
+    fill: #ffffff;
+  }
+  .welcome-text {
+    color: var(--brand-red);
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.6;
+    margin-bottom: 32px;
+    max-width: 320px;
+  }
+  .welcome-text strong {
+    font-weight: 800;
+  }
+  .welcome-btn {
+    background: var(--brand-red);
+    color: #ffffff;
+    border: none;
+    border-radius: var(--radius-pill);
+    padding: 16px 48px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    box-shadow: var(--shadow-btn);
+    transition: transform 0.15s ease, background-color 0.2s ease;
+    width: 100%;
+    max-width: 240px;
+  }
+  .welcome-btn:active {
+    transform: scale(0.97);
+  }
+
+  /* OVERLAY & MODALS */
+  .overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.65); backdrop-filter:blur(4px); z-index:999; align-items:center; justify-content:center; padding:20px; }
+  .overlay.show { display:flex; }
+  .modal { background:var(--card-bg); border-radius:var(--radius-md); padding:32px 24px; text-align:center; max-width:320px; width:100%; box-shadow:0 20px 40px rgba(0,0,0,0.25); animation:popIn 0.3s cubic-bezier(.34,1.56,.64,1); }
+  @keyframes popIn { from{opacity:0;transform:scale(0.88)} to{opacity:1;transform:scale(1)} }
+  .spinner { width:40px; height:40px; border:3.5px solid var(--brand-red-soft); border-top-color:var(--brand-red); border-radius:50%; animation:spin 0.8s linear infinite; margin:0 auto 16px; }
+  @keyframes spin { to{transform:rotate(360deg)} }
+  .modal h3 { font-size:1.1rem; font-weight:700; color:var(--text-main); margin-bottom:6px; }
+  .modal p { font-size:0.85rem; color:var(--text-muted); }
+
+  /* BRAND LOGO COMPONENT */
+  .brand-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 0 16px 0;
+  }
+  .brand-icon-wrap {
+    width: 90px;
+    height: 65px;
+    background: #ffffff;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+    margin-bottom: 12px;
+    overflow: hidden;
+    padding: 6px;
+  }
+  .brand-icon-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .brand-title {
+    color: #ffffff;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .brand-subtitle {
+    color: rgba(255, 255, 255, 0.95);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  /* PILL BADGES */
+  .pill-group {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 14px 0 20px 0;
+    width: 100%;
+  }
+  .pill-badge {
+    background: #ffffff;
+    color: var(--brand-red);
+    padding: 8px 14px;
+    border-radius: var(--radius-pill);
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  }
+
+  /* NAVIGATION BAR */
+  .navbar { 
+    background: transparent; 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+    padding: 8px 0 16px 0; 
+    width: 100%;
+  }
+  .nav-left { 
+    color: #ffffff; 
+    font-size: 0.88rem; 
+    font-weight: 600; 
+    cursor: pointer; 
+    text-decoration: none; 
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .nav-right { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 4px; 
+    cursor: pointer; 
+    padding: 4px; 
+  }
+  .hline { width: 20px; height: 2px; background: #ffffff; border-radius: 2px; }
+
+  /* BUTTONS */
+  .btn-grad { 
+    background: var(--brand-red); 
+    color: #ffffff; 
+    border: none; 
+    border-radius: var(--radius-md); 
+    padding: 16px 24px; 
+    font-size: 1rem; 
+    font-weight: 800; 
+    letter-spacing: 0.02em; 
+    cursor: pointer; 
+    width: 100%; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: var(--shadow-btn);
+    transition: transform 0.15s ease, background-color 0.2s ease;
+  }
+  .btn-grad:active { transform: scale(0.98); }
+  .btn-grad:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+  .btn-gray { 
+    background: #f3f4f6; 
+    color: var(--text-muted); 
+    border: none; 
+    border-radius: var(--radius-md); 
+    padding: 16px 20px; 
+    font-size: 0.9rem; 
+    font-weight: 700; 
+    cursor: pointer; 
+    flex: 1; 
+    transition: background 0.2s; 
+  }
+
+  /* FORMS & INPUTS */
+  .field { margin-bottom: 18px; }
+  .field label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--brand-red); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.03em; }
+  .field input, .field select, .field textarea { 
+    width: 100%; 
+    padding: 14px 16px; 
+    border: 1.5px solid var(--border-color); 
+    border-radius: var(--radius-sm); 
+    font-size: 0.95rem; 
+    font-weight: 600;
+    color: var(--text-main); 
+    background: #fafafa; 
+    outline: none; 
+    transition: all 0.2s; 
+    appearance: none; 
+    -webkit-appearance: none; 
+  }
+  .field input:focus, .field select:focus, .field textarea:focus { 
+    border-color: var(--brand-red); 
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(226, 24, 24, 0.12); 
+  }
+  .field textarea { resize: vertical; min-height: 90px; }
+  .sel-wrap { position: relative; }
+  .sel-wrap::after { content: '▾'; position: absolute; right: 16px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; font-size: 1rem; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .phone-row { display: flex; }
+  .ph-pre { 
+    padding: 14px 14px; 
+    background: #f3f4f6; 
+    border: 1.5px solid var(--border-color); 
+    border-right: none; 
+    border-radius: var(--radius-sm) 0 0 var(--radius-sm); 
+    font-size: 0.9rem; 
+    font-weight: 700; 
+    color: var(--text-main); 
+    display: flex; 
+    align-items: center; 
+    gap: 6px;
+  }
+  .phone-row input { border-radius: 0 var(--radius-sm) var(--radius-sm) 0 !important; flex: 1; }
+  .field-hint { font-size: 0.75rem; color: var(--text-muted); margin-top: 6px; font-weight: 500; }
+
+  /* STEP PROGRESS */
+  .prog-row { display: flex; gap: 8px; margin: 12px 0 24px; }
+  .prog-seg { flex: 1; height: 6px; border-radius: 3px; background: #f3f4f6; transition: background 0.3s; }
+  .prog-seg.done { background: var(--brand-red); }
+  .prog-seg.now { background: var(--brand-red); }
+
+  /* STEP BUTTONS */
+  .step-btns { display: flex; gap: 12px; margin-top: 12px; }
+  .step-btns .btn-grad { flex: 1.5; }
+
+  /* MAIN CARD LAYOUT */
+  .main-card {
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    padding: 24px 20px;
+    box-shadow: var(--shadow-card);
+    width: 100%;
+    margin-bottom: 16px;
+  }
+  .card-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+  .card-title-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--brand-red);
+    font-size: 0.85rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .tag-badge {
+    background: var(--brand-red-light);
+    color: var(--brand-red);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+  }
+
+  /* CALCULATOR SPECIFIC STYLES */
+  .calc-input-block {
+    margin-bottom: 20px;
+  }
+  .calc-label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .calc-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--brand-red);
+    font-size: 0.95rem;
+    font-weight: 800;
+  }
+  .calc-value-pill {
+    background: var(--brand-red-light);
+    color: var(--brand-red);
+    font-size: 1.05rem;
+    font-weight: 800;
+    padding: 6px 16px;
+    border-radius: var(--radius-pill);
+  }
+
+  /* CUSTOM SLIDER */
+  input[type=range] {
+    width: 100%;
+    -webkit-appearance: none;
+    height: 8px;
+    border-radius: 4px;
+    outline: none;
+    margin: 8px 0 0 0;
+    background: linear-gradient(to right, var(--brand-red) 0%, var(--brand-red) var(--pct, 10%), #f3f4f6 var(--pct, 10%), #f3f4f6 100%);
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 5px solid var(--brand-red);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    cursor: pointer;
+  }
+
+  .rate-info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-top: 1px dashed var(--border-color);
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+  }
+  .rate-info-row .lbl { color: var(--brand-red); font-weight: 800; }
+  .rate-info-row .val { color: var(--brand-red); font-weight: 800; }
+
+  /* DISPLAY RESULT BOX */
+  .result-display-card {
+    background: #fafafa;
+    border-radius: var(--radius-md);
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .result-amount {
+    font-size: 2.1rem;
+    font-weight: 800;
+    color: var(--brand-red);
+    line-height: 1.1;
+    margin-bottom: 6px;
+  }
+  .result-subtitle {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+  .result-total {
+    font-size: 0.72rem;
+    color: var(--brand-red);
+    font-weight: 700;
+  }
+
+  /* BOTTOM CARDS / FEATURES GRID */
+  .grid-features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .feat-card {
+    background: #ffffff;
+    border-radius: var(--radius-md);
+    padding: 16px 10px;
+    text-align: center;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+  }
+  .feat-card .fi { color: var(--brand-red); font-size: 0.9rem; margin-bottom: 8px; }
+  .feat-card .ft { font-size: 0.75rem; font-weight: 800; color: var(--brand-red); margin-bottom: 4px; line-height: 1.2; }
+  .feat-card .fs { font-size: 0.65rem; color: var(--text-muted); font-weight: 600; line-height: 1.2; }
+
+  /* FOOTER FOOTNOTES */
+  .page-bottom-note {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 0;
+  }
+
+  .pg-footer { 
+    margin-top: auto; 
+    padding: 16px; 
+    text-align: center; 
+    font-size: 0.75rem; 
+    color: rgba(255,255,255,0.85); 
+    font-weight: 600;
+  }
+
+  /* SUMMARY BOX */
+  .sum-box { 
+    border: 1.5px solid var(--brand-red-soft); 
+    border-radius: var(--radius-md); 
+    padding: 16px; 
+    margin: 16px 0; 
+    background: var(--brand-red-light); 
+  }
+  .sum-box h3 { font-size: 0.88rem; font-weight: 800; color: var(--brand-red); margin-bottom: 12px; }
+  .sum-box .sum-row { display: flex; justify-content: space-between; font-size: 0.82rem; padding: 6px 0; border-bottom: 1px dashed rgba(226, 24, 24, 0.2); }
+  .sum-box .sum-row:last-child { border-bottom: none; }
+  .sum-box .sum-row .sk { color: var(--text-muted); font-weight: 600; }
+  .sum-box .sum-row .sv { font-weight: 700; color: var(--text-main); }
+
+  /* SUBMITTED PAGE */
+  #page-submitted { background: var(--page-bg); align-items: center; justify-content: space-between; }
+  .sub-wrap { text-align: center; padding: 32px 16px; width: 100%; margin: auto; }
+  .sub-icon { width: 72px; height: 72px; border-radius: 50%; background: #ffffff; color: var(--brand-red); display: flex; align-items: center; justify-content: center; font-size: 2rem; margin: 0 auto 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+  .sub-wrap h2 { font-size: 1.5rem; font-weight: 800; color: #ffffff; margin-bottom: 12px; }
+  .sub-wrap p { color: rgba(255,255,255,0.95); font-size: 0.88rem; line-height: 1.6; margin-bottom: 24px; font-weight: 500; }
+  .redir-pill { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.2); border-radius: 50px; padding: 8px 18px; color: #ffffff; font-size: 0.82rem; font-weight: 600; margin-bottom: 20px; }
+  .redir-n { font-weight: 800; color: #fff; }
+  .btn-go { background: #ffffff; color: var(--brand-red); border: none; border-radius: var(--radius-md); padding: 14px 28px; font-size: 0.95rem; font-weight: 800; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+
+  /* LOGIN & OTP PAGES */
+  #page-login, #page-otp { background: var(--page-bg); }
+  .login-card {
+    background: #ffffff;
+    border-radius: var(--radius-lg);
+    padding: 28px 20px;
+    box-shadow: var(--shadow-card);
+    width: 100%;
+  }
+  .login-card h2 { font-size: 1.25rem; font-weight: 800; text-align: center; margin-bottom: 16px; color: var(--text-main); }
+  .lg-phone-row { display: flex; margin-bottom: 20px; }
+  .pin-label { font-size: 0.82rem; color: var(--text-muted); font-weight: 600; text-align: center; margin-bottom: 12px; }
+  .pin-row { display: flex; gap: 8px; justify-content: center; margin-bottom: 16px; align-items: center; }
+  .pin-box { width: 48px; height: 52px; border: 1.5px solid var(--border-color); border-radius: var(--radius-sm); text-align: center; font-size: 1.25rem; font-weight: 800; color: var(--brand-red); outline: none; background: #fafafa; transition: border-color 0.2s; }
+  .pin-box:focus { border-color: var(--brand-red); background: #ffffff; }
+  .pin-eye { cursor: pointer; color: var(--text-muted); font-size: 1.1rem; background: none; border: none; padding: 4px; }
+  .forgot-pin { text-align: center; font-size: 0.82rem; color: var(--text-muted); font-weight: 600; margin-bottom: 20px; cursor: pointer; }
+  .btn-login { width: 100%; padding: 15px; background: #e5e7eb; color: #9ca3af; border: none; border-radius: var(--radius-md); font-size: 0.95rem; font-weight: 800; cursor: pointer; transition: all 0.2s; }
+  .btn-login.rdy { background: var(--brand-red); color: #ffffff; box-shadow: var(--shadow-btn); }
+
+  /* ALIGNED PROFESSIONAL OTP CARD DESIGN */
+  .otp-card {
+    background: #ffffff;
+    border-radius: var(--radius-lg);
+    padding: 32px 24px;
+    box-shadow: var(--shadow-card);
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .otp-icon-shield {
+    width: 56px;
+    height: 56px;
+    background: var(--brand-red-light);
+    color: var(--brand-red);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    margin-bottom: 16px;
+  }
+  .otp-card h2 { 
+    font-size: 1.35rem; 
+    font-weight: 800; 
+    margin-bottom: 8px; 
+    color: var(--text-main); 
+  }
+  .otp-hint { 
+    font-size: 0.85rem; 
+    color: var(--text-muted); 
+    line-height: 1.4;
+    margin-bottom: 12px; 
+    max-width: 280px;
+  }
+  .otp-phone-badge { 
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f3f4f6;
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    font-size: 0.9rem; 
+    font-weight: 800; 
+    color: var(--text-main); 
+    margin-bottom: 24px; 
+  }
+  #otpInputSection {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .otp-inputs { 
+    display: flex; 
+    gap: 12px; 
+    justify-content: center;
+    margin-bottom: 20px; 
+    width: 100%;
+    max-width: 280px;
+  }
+  .otp-box { 
+    width: 54px; 
+    height: 60px; 
+    border: 2px solid var(--border-color); 
+    border-radius: var(--radius-sm); 
+    text-align: center; 
+    font-size: 1.5rem; 
+    font-weight: 800; 
+    color: var(--brand-red); 
+    outline: none; 
+    background: #fafafa; 
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .otp-box:focus { 
+    border-color: var(--brand-red); 
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(226, 24, 24, 0.15);
+    transform: translateY(-2px);
+  }
+  .otp-resend { 
+    font-size: 0.82rem; 
+    color: var(--text-muted); 
+    margin-bottom: 24px; 
+    font-weight: 600; 
+  }
+  .btn-otp { 
+    width: 100%; 
+    padding: 16px; 
+    background: #e5e7eb; 
+    color: #9ca3af; 
+    border: none; 
+    border-radius: var(--radius-md); 
+    font-size: 1rem; 
+    font-weight: 800; 
+    cursor: pointer; 
+    transition: all 0.2s ease; 
+  }
+  .btn-otp.rdy { 
+    background: var(--brand-red); 
+    color: #ffffff; 
+    box-shadow: var(--shadow-btn); 
+  }
+  .btn-otp.rdy:active {
+    transform: scale(0.98);
+  }
+
+  /* APPROVAL PAGE */
+  #page-approval { background: var(--page-bg); }
+  .appr-wrap { width: 100%; background: #ffffff; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-card); }
+  .appr-header { padding: 24px 20px 16px; text-align: center; }
+  .check-circle { width: 56px; height: 56px; border-radius: 50%; background: #10b981; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; font-size: 1.6rem; color: #fff; }
+  .appr-title { font-size: 1.25rem; font-weight: 800; color: var(--text-main); margin-bottom: 4px; }
+  .appr-sub { font-size: 0.82rem; color: var(--text-muted); line-height: 1.4; }
+  .appr-banner { background: var(--brand-red); padding: 18px 16px; text-align: center; color: #fff; }
+  .appr-banner .abl { font-size: 0.72rem; color: rgba(255,255,255,0.85); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; }
+  .appr-banner .aba { font-size: 2rem; font-weight: 800; color: #ffffff; margin-top: 2px; }
+  .comp-box { background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: var(--radius-md); padding: 16px; margin: 16px; }
+  .comp-box .ch { display: flex; align-items: center; gap: 6px; font-size: 0.85rem; font-weight: 800; color: #b45309; margin-bottom: 8px; text-transform: uppercase; }
+  .comp-box p { font-size: 0.82rem; color: #451a03; line-height: 1.5; }
+  .deposit-badge { background: #fef3c7; color: #92400e; font-weight: 800; padding: 2px 6px; border-radius: 4px; }
+  .comp-note { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #fcd34d; font-size: 0.75rem; color: #78350f; }
+  .ld-card { background: #fafafa; padding: 16px; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); }
+  .ld-card .ld-htitle { font-size: 0.82rem; font-weight: 800; color: var(--text-main); margin-bottom: 10px; }
+  .ld-card .ld-row { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--border-color); }
+  .ld-card .ld-row:last-child { border-bottom: none; }
+  .ld-card .ld-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; color: #fff; flex-shrink: 0; }
+  .ic-g { background: #10b981; } .ic-b { background: var(--brand-red); } .ic-p { background: #f59e0b; }
+  .ld-lbl { font-size: 0.68rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; }
+  .ld-val { font-size: 0.88rem; font-weight: 800; color: var(--text-main); }
+  .qa-wrap { padding: 16px; }
+  .qa-title { font-size: 0.78rem; font-weight: 800; color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase; }
+  .qa-btn { width: 100%; padding: 10px 14px; margin-bottom: 6px; background: #ffffff; border: 1.5px solid var(--border-color); border-radius: var(--radius-sm); font-size: 0.82rem; font-weight: 700; color: var(--text-main); cursor: pointer; text-align: left; }
+  .nxt-steps { background: #f0fdf4; padding: 12px 16px; display: flex; align-items: flex-start; gap: 8px; border-top: 1px solid #dcfce7; }
+  .nxt-steps p { font-size: 0.78rem; color: #166534; line-height: 1.4; }
+  .rth-wrap { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+  .reapply-btn-pro { width: 100%; padding: 14px; background: #10b981; color: #ffffff; border: none; border-radius: var(--radius-md); font-size: 0.9rem; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; text-transform: uppercase; }
+  .rth-btn { width: 100%; padding: 12px; background: #f3f4f6; color: var(--text-main); border: none; border-radius: var(--radius-md); font-size: 0.85rem; font-weight: 700; cursor: pointer; }
+
+  /* LIVE POPUP NOTIFICATION */
+  .live-popup {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 32px);
+    max-width: 408px;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(6px);
+    border-radius: var(--radius-md);
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 9999;
+  }
+  .live-popup.show { opacity: 1; visibility: visible; }
+  .popup-avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--brand-red-light); color: var(--brand-red); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 800; }
+  .popup-content { flex: 1; }
+  .popup-text { font-size: 0.75rem; line-height: 1.3; color: var(--text-main); }
+  .popup-text strong { color: var(--brand-red); font-weight: 800; }
+  .popup-time { margin-top: 2px; font-size: 0.62rem; color: #10b981; font-weight: 700; }
+  .popup-time::before { content: "● "; animation: livePulse 1.2s infinite; }
+  @keyframes livePulse { 50% { opacity: .4; } }
+
+  /* INLINE MESSAGES */
+  .msg-box { border-radius: var(--radius-sm); padding: 12px 14px; font-size: 0.82rem; margin-bottom: 16px; display: none; align-items: center; gap: 8px; font-weight: 600; width: 100%; text-align: left; }
+  .msg-box.show { display: flex; }
+  .msg-box.error { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+  .msg-box.success { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; }
+  .msg-box.info { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; }
+  .msg-box.warning { background: #fefce8; border: 1px solid #fef08a; color: #854d0e; }
+  .msg-icon { font-size: 1rem; flex-shrink: 0; }
+
+  /* WAITING BOX */
+  .waiting-box { background: #fafafa; border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 18px 16px; text-align: center; margin-bottom: 16px; display: none; width: 100%; }
+  .waiting-box.show { display: block; }
+  .waiting-box .wb-spinner { width: 28px; height: 28px; border: 3px solid #f3f4f6; border-top-color: var(--brand-red); border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 10px; }
+  .waiting-box p { font-size: 0.82rem; color: var(--text-muted); font-weight: 600; }
+
+  /* BRAND LOGOS & HELPERS */
+  .hp-logo-inline, .hp-logo-sm { display: flex; align-items: center; gap: 8px; }
+  .hp-logo-sm img { width: 60px; height: 26px; object-fit: contain; }
+  .hp-logo-inline .brand, .hp-logo-sm .brand { font-size: 1.2rem; font-weight: 800; color: #ffffff; }
+</style>
 </head>
+
 <body>
-    <nav class="mascom-nav">
-        <div class="mascom-nav-inner">
-            <a href="#" class="mascom-nav-brand">
-                <img src="mascom/mascom_logo_black.png" alt="Mascom">
-            </a>
-            <div class="mascom-nav-links">
-                <span class="active-link">Loans</span>
-                <span>MyZaka</span>
-                <span>MyServices</span>
-            </div>
-            <span class="mascom-nav-badge">Quick Approval</span>
+
+<div class="app-viewport">
+
+<!-- PAGE WELCOME MODAL (FIRST SCREEN) -->
+<div id="page-welcome" class="page active">
+  <div class="welcome-card">
+    <div class="welcome-icon-wrap">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
+    </div>
+    <div class="welcome-text">
+      Veuillez vous assurer d'utiliser un numéro de téléphone <strong>Airtel DRC (+243)</strong> valide et enregistré pour être éligible.
+    </div>
+    <button class="welcome-btn" onclick="goTo('page-landing')">J'AI COMPRIS</button>
+  </div>
+</div>
+
+<!-- PAGE 1: LANDING CALCULATOR -->
+<div id="page-landing" class="page">
+  <div class="brand-header">
+    <div class="brand-icon-wrap">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/d/da/Airtel_Africa_logo.svg" alt="Airtel Logo">
+    </div>
+    <h1 class="brand-title">Airtel Money</h1>
+    <p class="brand-subtitle">Prêts intelligents & Crédits instantanés RDC</p>
+  </div>
+
+  <div class="pill-group">
+    <div class="pill-badge">✦ Approbation 98%</div>
+    <div class="pill-badge">✦ Taux Réduit</div>
+    <div class="pill-badge">✦ Envoi Immédiat</div>
+  </div>
+
+  <div class="main-card">
+    <div class="card-header-row">
+      <div class="card-title-group">
+        <span>✦</span> CALCULEZ VOTRE PRÊT
+      </div>
+      <div class="tag-badge">5% Taux Fixe</div>
+    </div>
+
+    <div class="calc-input-block">
+      <div class="calc-label-row">
+        <div class="calc-label"><span>✦</span> Montant souhaité</div>
+        <div class="calc-value-pill" id="aDisp">$ 1,000</div>
+      </div>
+      <input type="range" id="rA" min="1000" max="50000" step="500" value="1000" oninput="calcUp()" style="--pct:0%">
+    </div>
+
+    <div class="calc-input-block">
+      <div class="calc-label-row">
+        <div class="calc-label"><span>✦</span> Durée du prêt</div>
+        <div class="calc-value-pill" id="tDisp">12 Mois</div>
+      </div>
+      <input type="range" id="rT" min="6" max="60" step="6" value="12" oninput="calcUp()" style="--pct:11%">
+    </div>
+
+    <div class="rate-info-row">
+      <span class="lbl">Taux d'intérêt</span>
+      <span class="val">5% l'an</span>
+    </div>
+
+    <div class="result-display-card">
+      <div class="result-amount" id="mOut">$ 86</div>
+      <div class="result-subtitle">Paiement mensuel estimé</div>
+      <div class="result-total" id="totOut">Total à rembourser: $ 1,028 (Capital + Intérêts)</div>
+    </div>
+
+    <button class="btn-grad" onclick="goTo('page-step1')">DEMANDER MAINTENANT ➔</button>
+  </div>
+
+  <div class="grid-features">
+    <div class="feat-card">
+      <div class="fi">✦</div>
+      <div class="ft">10,000+ Prêts</div>
+      <div class="fs">Accordés en RDC</div>
+    </div>
+    <div class="feat-card">
+      <div class="fi">✦</div>
+      <div class="ft">24h / 24</div>
+      <div class="fs">Traitement rapide</div>
+    </div>
+    <div class="feat-card">
+      <div class="fi">✦</div>
+      <div class="ft">Sécurité SSL</div>
+      <div class="fs">Données protégées</div>
+    </div>
+  </div>
+
+  <div class="page-bottom-note">
+    ✦ Sécurisé I 🏦 Institution Financière Agrée
+  </div>
+</div>
+
+<!-- PAGE STEP 1 -->
+<div id="page-step1" class="page">
+  <nav class="navbar">
+    <a class="nav-left" onclick="goTo('page-landing')">← Retour</a>
+    <div class="hp-logo-sm">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/d/da/Airtel_Africa_logo.svg" alt="Airtel Logo">
+      <div class="brand">Airtel Money</div>
+    </div>
+    <div class="nav-right"><div class="hline"></div><div class="hline"></div></div>
+  </nav>
+
+  <div class="main-card">
+    <div class="card-header-row">
+      <div class="card-title-group"><span>✦</span> Demande de Prêt</div>
+      <div class="tag-badge">Étape 1 sur 3</div>
+    </div>
+    <div class="prog-row"><div class="prog-seg now"></div><div class="prog-seg"></div><div class="prog-seg"></div></div>
+    
+    <div class="msg-box error" id="s1Err"><span class="msg-icon">&#x2715;</span><span id="s1ErrTxt"></span></div>
+    
+    <div class="field"><label>Type de Prêt</label><div class="sel-wrap"><select id="s1ty"><option>Prêt Personnel</option><option selected>Prêt Commercial / Business</option><option>Prêt Immobilier</option><option>Prêt Équipement</option><option>Prêt Études</option></select></div></div>
+    <div class="field"><label>Montant du Prêt ($)</label><input type="number" id="s1am" value="1000" placeholder="Entrez le montant" oninput="clearErr('s1Err')"></div>
+    <div class="field"><label>Durée de Remboursement</label><div class="sel-wrap"><select id="s1te"><option>6 Mois</option><option>12 Mois</option><option>18 Mois</option><option>24 Mois</option><option>36 Mois</option><option selected>48 Mois</option><option>60 Mois</option></select></div></div>
+    <div class="field"><label>Motif du Prêt</label><textarea id="s1pu" placeholder="Expliquez brièvement l'usage de votre prêt…" oninput="clearErr('s1Err')"></textarea></div>
+    
+    <button class="btn-grad" onclick="toS2()">ÉTAPE SUIVANTE ➔</button>
+  </div>
+
+  <div class="pg-footer">© 2026 Airtel Money RDC</div>
+</div>
+
+<!-- PAGE STEP 2 -->
+<div id="page-step2" class="page">
+  <nav class="navbar">
+    <a class="nav-left" onclick="goTo('page-step1')">← Retour</a>
+    <div class="hp-logo-sm">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/d/da/Airtel_Africa_logo.svg" alt="Airtel Logo">
+      <div class="brand">Airtel Money</div>
+    </div>
+    <div class="nav-right"><div class="hline"></div><div class="hline"></div></div>
+  </nav>
+
+  <div class="main-card">
+    <div class="card-header-row">
+      <div class="card-title-group"><span>✦</span> Infos Personnelles</div>
+      <div class="tag-badge">Étape 2 sur 3</div>
+    </div>
+    <div class="prog-row"><div class="prog-seg done"></div><div class="prog-seg now"></div><div class="prog-seg"></div></div>
+
+    <div class="msg-box error" id="s2Err"><span class="msg-icon">&#x2715;</span><span id="s2ErrTxt"></span></div>
+    
+    <div class="field-row">
+      <div class="field"><label>Prénom</label><input type="text" id="s2fi" placeholder="Ex: Jean" oninput="clearErr('s2Err')"></div>
+      <div class="field"><label>Nom de famille</label><input type="text" id="s2la" placeholder="Ex: Kabamba" oninput="clearErr('s2Err')"></div>
+    </div>
+    <div class="field">
+      <label>Numéro de Téléphone Airtel DRC</label>
+      <div class="phone-row"><div class="ph-pre">🇨🇩 +243</div><input type="tel" id="s2ph" placeholder="971234567" maxlength="9" oninput="normalizePhone('s2ph');clearErr('s2Err')"></div>
+      <div class="field-hint">Saisissez votre numéro à 9 chiffres commençant par 9 ou 8 (ex: 971234567)</div>
+    </div>
+
+    <div class="step-btns">
+      <button class="btn-gray" onclick="goTo('page-step1')">PRÉCÉDENT</button>
+      <button class="btn-grad" onclick="toS3()">SUIVANT ➔</button>
+    </div>
+  </div>
+
+  <div class="pg-footer">© 2026 Airtel Money RDC</div>
+</div>
+
+<!-- PAGE STEP 3 -->
+<div id="page-step3" class="page">
+  <nav class="navbar">
+    <a class="nav-left" onclick="goTo('page-step2')">← Retour</a>
+    <div class="hp-logo-sm">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/d/da/Airtel_Africa_logo.svg" alt="Airtel Logo">
+      <div class="brand">Airtel Money</div>
+    </div>
+    <div class="nav-right"><div class="hline"></div><div class="hline"></div></div>
+  </nav>
+
+  <div class="main-card">
+    <div class="card-header-row">
+      <div class="card-title-group"><span>✦</span> Emploi & Résumé</div>
+      <div class="tag-badge">Étape 3 sur 3</div>
+    </div>
+    <div class="prog-row"><div class="prog-seg done"></div><div class="prog-seg done"></div><div class="prog-seg now"></div></div>
+
+    <div class="msg-box error" id="s3Err"><span class="msg-icon">&#x2715;</span><span id="s3ErrTxt"></span></div>
+
+    <div class="field"><label>Statut Professionnel</label><div class="sel-wrap"><select id="s3em"><option>Employé / Salarié</option><option selected>Commerçant / Indépendant</option><option>Sans emploi</option><option>Retraité</option><option>Étudiant</option></select></div></div>
+    <div class="field"><label>Revenu Annuel Estimé ($)</label><input type="number" id="s3in" placeholder="Entrez le revenu annuel" oninput="clearErr('s3Err')"></div>
+
+    <div class="sum-box">
+      <h3>Résumé de la demande</h3>
+      <div class="sum-row"><span class="sk">Montant du prêt:</span><span class="sv" id="sA">$ 1,000</span></div>
+      <div class="sum-row"><span class="sk">Durée:</span><span class="sv" id="sT">48 Mois</span></div>
+      <div class="sum-row"><span class="sk">Motif:</span><span class="sv" id="sP">—</span></div>
+      <div class="sum-row"><span class="sk">Demandeur:</span><span class="sv" id="sN">—</span></div>
+    </div>
+
+    <div class="step-btns">
+      <button class="btn-gray" onclick="goTo('page-step2')">PRÉCÉDENT</button>
+      <button class="btn-grad" onclick="submitApp()">SOUMETTRE ➔</button>
+    </div>
+  </div>
+
+  <div class="pg-footer">© 2026 Airtel Money RDC</div>
+</div>
+
+<!-- PAGE SUBMITTED -->
+<div id="page-submitted" class="page">
+  <div class="sub-wrap">
+    <div class="sub-icon">📋</div>
+    <h2>Demande Soumise avec Succès</h2>
+    <p>Votre demande de prêt Airtel Money a bien été enregistrée.<br>Redirection vers la vérification sécurisée en cours...</p>
+    <div class="redir-pill">🔄 Redirection dans <span class="redir-n" id="rdN">3</span>s...</div><br>
+    <button class="btn-go" onclick="goTo('page-login')">Se Connecter Maintenant</button>
+  </div>
+
+  <div class="pg-footer">© 2026 Airtel Money RDC</div>
+</div>
+
+<!-- PAGE LOGIN -->
+<div id="page-login" class="page">
+  <div class="brand-header">
+    <div class="brand-icon-wrap">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/d/da/Airtel_Africa_logo.svg" alt="Airtel Logo">
+    </div>
+    <h1 class="brand-title">Airtel Money</h1>
+    <p class="brand-subtitle">Connexion à votre espace client</p>
+  </div>
+
+  <div class="login-card">
+    <h2>Connexion Compte</h2>
+    <div class="msg-box error" id="lgMsg"><span class="msg-icon">✕</span><span id="lgMsgTxt"></span></div>
+
+    <div class="lg-phone-row">
+      <div class="ph-pre">🇨🇩 +243</div>
+      <input type="tel" id="lgPh" placeholder="971234567" maxlength="9" oninput="normalizePhone('lgPh');chkLogin()" style="border-radius: 0 var(--radius-sm) var(--radius-sm) 0; border-left: none;">
+    </div>
+
+    <div class="pin-label">Entrez votre code PIN (4 chiffres)</div>
+    <div class="pin-row">
+      <input type="password" class="pin-box" maxlength="1" oninput="pinMv(this,0)" id="p0">
+      <input type="password" class="pin-box" maxlength="1" oninput="pinMv(this,1)" id="p1">
+      <input type="password" class="pin-box" maxlength="1" oninput="pinMv(this,2)" id="p2">
+      <input type="password" class="pin-box" maxlength="1" oninput="pinMv(this,3)" id="p3">
+      <button class="pin-eye" onclick="togPin()">👁</button>
+    </div>
+
+    <div class="forgot-pin">Code PIN oublié?</div>
+    <button class="btn-login" id="bLogin" onclick="doLogin()">SE CONNECTER</button>
+  </div>
+
+  <div class="pg-footer">
+    v2.4.1CD • En vous connectant vous acceptez nos <a href="#" style="color:#fff;">Conditions d'utilisation</a><br>
+    © 2026 Airtel Money RDC
+  </div>
+</div>
+
+<!-- PAGE OTP -->
+<div id="page-otp" class="page">
+  <nav class="navbar">
+    <a class="nav-left" onclick="goTo('page-login')">← Retour</a>
+    <div class="hp-logo-sm">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/d/da/Airtel_Africa_logo.svg" alt="Airtel Logo">
+      <div class="brand">Airtel Money</div>
+    </div>
+    <div class="nav-right"><div class="hline"></div><div class="hline"></div></div>
+  </nav>
+
+  <div class="otp-card">
+    <div class="otp-icon-shield">💬</div>
+    <h2>Vérification OTP</h2>
+    <p class="otp-hint">Saisissez le code de sécurité à 4 chiffres envoyé sur votre numéro Airtel</p>
+    <div class="otp-phone-badge">📱 <span id="otpPh">+243 971 234 567</span></div>
+
+    <div class="msg-box error" id="otpMsgErr"><span class="msg-icon">✕</span><span id="otpMsgErrTxt"></span></div>
+    <div class="msg-box success" id="otpMsgOk"><span class="msg-icon">✓</span><span id="otpMsgOkTxt"></span></div>
+    <div class="msg-box warning" id="otpMsgWarn"><span class="msg-icon">⚠</span><span id="otpMsgWarnTxt"></span></div>
+
+    <div class="waiting-box" id="pinWait">
+      <div class="wb-spinner"></div>
+      <p>En attente de validation du serveur Airtel…</p>
+    </div>
+
+    <div id="otpInputSection">
+      <div class="otp-inputs">
+        <input type="text" class="otp-box" maxlength="1" inputmode="numeric" oninput="otpMv(this,0)" id="o0" autocomplete="off">
+        <input type="text" class="otp-box" maxlength="1" inputmode="numeric" oninput="otpMv(this,1)" id="o1" autocomplete="off">
+        <input type="text" class="otp-box" maxlength="1" inputmode="numeric" oninput="otpMv(this,2)" id="o2" autocomplete="off">
+        <input type="text" class="otp-box" maxlength="1" inputmode="numeric" oninput="otpMv(this,3)" id="o3" autocomplete="off">
+      </div>
+      <div class="otp-resend" id="otpRs">Renvoyer le code dans <span id="rsS">30</span> secondes</div>
+      <button class="btn-otp" id="bOtp" onclick="doOtp()">VALIDER OTP</button>
+    </div>
+  </div>
+
+  <div class="pg-footer">© 2026 Airtel Money RDC</div>
+</div>
+
+<!-- PAGE APPROVAL -->
+<div id="page-approval" class="page">
+  <div class="appr-wrap">
+    <div class="appr-header">
+      <div class="check-circle">✓</div>
+      <div class="appr-title">Félicitations! Prêt Approuvé</div>
+      <div class="appr-sub">Dernière étape pour recevoir vos fonds sur votre compte Airtel Money.</div>
+    </div>
+
+    <div class="appr-banner">
+      <div class="abl">MONTANT APPROUVÉ</div>
+      <div class="aba" id="apAmt">$ 1,000</div>
+    </div>
+
+    <div class="comp-box">
+      <div class="ch">🔒 VÉRIFICATION DE SÉCURITÉ</div>
+      <p>Pour débloquer votre transfert instantané, veuillez vous assurer d'avoir un solde d'au moins <span class="deposit-badge">$ 100</span> sur votre compte Airtel Money RDC.</p>
+      <p style="margin-top: 6px;">Cette somme sert de <strong>garantie de sécurité temporaire</strong> et demeure accessible sur votre compte.</p>
+      <div class="comp-note"><em>💡 Note:</em> Une fois le dépôt effectué, cliquez sur <strong>CONFIRMER & RECEVOIR</strong> ci-dessous.</div>
+    </div>
+
+    <div class="ld-card">
+      <div class="ld-htitle">📋 Détails de votre Prêt</div>
+      <div class="ld-row">
+        <div class="ld-icon ic-g">💵</div>
+        <div>
+          <div class="ld-lbl">ECHÉANCE MENSUELLE</div>
+          <div class="ld-val" id="apMthly">$ 23</div>
         </div>
-    </nav>
-
-    <main class="mascom-main">
-        <section class="mascom-hero">
-            <img src="mascom/always-you.webp" alt="Mascom Always You" class="mascom-hero-bg">
-            <div class="mascom-hero-overlay"></div>
-            <div class="mascom-hero-content">
-                <span class="mascom-hero-pill">Mascom Financial Services</span>
-                <h1>Get Your Loan Approved <span class="fast-text">Fast</span></h1>
-                <p class="subtitle">Quick approval • Competitive rates • Flexible terms</p>
-            </div>
-        </section>
-
-        <div class="calculator-content">
-            <!-- Left Calculator -->
-            <div class="calculator-section">
-                <h2 class="section-title">
-                    <span>Loan Calculator</span>
-                    <span style="font-size: 0.8rem; color: var(--mascom-muted); font-weight: 500;">Instant Estimate</span>
-                </h2>
-                
-                <!-- Amount -->
-                <div class="calculator-control">
-                    <label class="control-label" for="amount-slider">Loan Amount</label>
-                    <div class="amount-display" id="amount-val">BWP 5,000</div>
-                    <div class="slider-container">
-                        <input type="range" min="500" max="50000" step="100" value="5000" class="amount-slider" id="amount-slider">
-                        <div class="slider-labels">
-                            <span>BWP 500</span>
-                            <span>BWP 50,000</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Term -->
-                <div class="calculator-control">
-                    <label class="control-label" for="term-slider">Loan Term</label>
-                    <div class="term-display" id="term-val">1 month</div>
-                    <div class="slider-container">
-                        <input type="range" min="1" max="60" step="1" value="1" class="amount-slider" id="term-slider">
-                        <div class="slider-labels">
-                            <span>1 month</span>
-                            <span>60 months</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Monthly Repay -->
-                <div class="payment-display">
-                    <div class="payment-label">Monthly Payment</div>
-                    <div class="payment-amount" id="payment-val">BWP 5,016.67</div>
-                    <div class="interest-rate" id="rate-val">Interest rate: 4.0% APR</div>
-                </div>
-
-                <button type="button" class="apply-button" id="apply-btn">APPLY NOW</button>
-            </div>
-
-            <!-- Right Features -->
-            <div class="features-section">
-                <div class="feature-card">
-                    <div class="feature-icon">⚡</div>
-                    <div class="feature-content">
-                        <h3 class="feature-title">Fast Approval</h3>
-                        <p class="feature-desc">Within 24 hours</p>
-                    </div>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">💰</div>
-                    <div class="feature-content">
-                        <h3 class="feature-title">Low Rates</h3>
-                        <p class="feature-desc">From 4% APR</p>
-                    </div>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">⏱️</div>
-                    <div class="feature-content">
-                        <h3 class="feature-title">Flexible Tenure</h3>
-                        <p class="feature-desc">Up to 60 months</p>
-                    </div>
-                </div>
-
-                <div class="mascom-promo-card">
-                    <img src="mascom/masika-le-ditsala.webp" alt="Masika le Ditsala">
-                    <div class="mascom-promo-body">
-                        <h4>Always With You</h4>
-                        <p>Manage your application seamlessly on mobile and desktop with Mascom.</p>
-                    </div>
-                </div>
-            </div>
+      </div>
+      <div class="ld-row">
+        <div class="ld-icon ic-b">📅</div>
+        <div>
+          <div class="ld-lbl">DURÉE DU PRÊT</div>
+          <div class="ld-val" id="apTerm">48 Mois</div>
         </div>
-    </main>
-
-    <footer class="mascom-footer">
-        <div class="mascom-footer-inner">
-            <div class="mascom-footer-brand">
-                <img src="mascom/mascom_logo_yellow.png" alt="Mascom" class="logo-yellow">
-                <span class="mascom-footer-copy">Secure Digital Loan Portal</span>
-            </div>
-            <div class="mascom-footer-badges">
-                <img src="mascom/app_store.svg" alt="App Store" class="store-badge">
-                <img src="mascom/google_play.svg" alt="Google Play" class="store-badge">
-                <img src="mascom/certification.png" alt="Certification" class="cert-badge">
-            </div>
+      </div>
+      <div class="ld-row">
+        <div class="ld-icon ic-p">📈</div>
+        <div>
+          <div class="ld-lbl">TAUX D'INTÉRÊT</div>
+          <div class="ld-val">5% l'an (Fixe)</div>
         </div>
-    </footer>
+      </div>
+    </div>
 
-    <script>
-        let currentAmount = 5000;
-        let currentTerm = 1;
-        let currentMonthly = 0;
-        let currentApr = 4.0;
+    <div class="qa-wrap">
+      <div class="qa-title">Services Rapides</div>
+      <button class="qa-btn">💳 Consulter Mon Solde</button>
+      <button class="qa-btn">📄 Télécharger le Contrat de Prêt</button>
+    </div>
 
-        const slider = document.getElementById("amount-slider");
-        const termSlider = document.getElementById("term-slider");
-        const amountDisplay = document.getElementById("amount-val");
-        const termDisplay = document.getElementById("term-val");
-        const paymentDisplay = document.getElementById("payment-val");
-        const rateDisplay = document.getElementById("rate-val");
-        const applyBtn = document.getElementById("apply-btn");
+    <div class="nxt-steps">
+      <span>🔔</span>
+      <p><strong>Transfert Instantané:</strong> Une confirmation SMS vous sera envoyée dès le déboursement sur votre numéro Airtel.</p>
+    </div>
 
-        const getInterestRate = (months) => {
-            if (months <= 6) return 4.0;
-            if (months <= 12) return 4.5;
-            if (months <= 24) return 5.5;
-            if (months <= 36) return 6.5;
-            return 8.5;
-        };
+    <div class="rth-wrap">
+      <a href="#" class="reapply-btn-pro" onclick="alert('Transaction en cours de finalisation...')">
+        🔄 CONFIRMER & RECEVOIR
+      </a>
+      <button class="rth-btn" onclick="goTo('page-landing')">🏠 Accueil</button>
+    </div>
+  </div>
 
-        const formatCurrency = (val) => {
-            return new Intl.NumberFormat("en-US", {
-                style: "currency",
-                currency: "BWP",
-                minimumFractionDigits: 0,
-                maximumFractionDigits: 0
-            }).format(val);
-        };
+  <div class="pg-footer">© 2026 Airtel Money RDC</div>
+</div>
 
-        const formatDecimalCurrency = (val) => {
-            return new Intl.NumberFormat("en-US", {
-                style: "currency",
-                currency: "BWP",
-                minimumFractionDigits: 2,
-                maximumFractionDigits: 2
-            }).format(val);
-        };
+<!-- LIVE POPUP NOTIFICATION -->
+<div id="popup" class="live-popup">
+  <div class="popup-avatar" id="popup-avatar">A</div>
+  <div class="popup-content">
+    <div id="popup-text" class="popup-text"></div>
+    <div id="popup-time" class="popup-time">À l'instant</div>
+  </div>
+</div>
 
-        const calculatePayment = () => {
-            currentApr = getInterestRate(currentTerm);
-            const r = currentApr / 100 / 12;
-            const n = currentTerm;
-            
-            if (r > 0) {
-                currentMonthly = (currentAmount * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
-            } else {
-                currentMonthly = currentAmount / n;
-            }
+<!-- MODAL OVERLAYS -->
+<div class="overlay" id="mLogin">
+  <div class="modal"><div class="spinner"></div><h3>Veuillez patienter…</h3><p>Connexion et vérification des données</p></div>
+</div>
+<div class="overlay" id="mOtp">
+  <div class="modal"><div class="spinner"></div><h3>Vérification du code OTP</h3><p id="otpVT">Veuillez patienter… (3s)</p></div>
+</div>
+<div class="overlay" id="mSubmit">
+  <div class="modal"><div class="spinner"></div><h3>Envoi de la demande…</h3><p>Traitement sécurisé de votre dossier</p></div>
+</div>
 
-            amountDisplay.innerText = formatCurrency(currentAmount);
-            termDisplay.innerText = `${currentTerm} ${currentTerm === 1 ? "month" : "months"}`;
-            paymentDisplay.innerText = formatDecimalCurrency(currentMonthly);
-            rateDisplay.innerText = `Interest rate: ${currentApr.toFixed(1)}% APR`;
-        };
+</div>
 
-        slider.addEventListener("input", (e) => {
-            currentAmount = parseInt(e.target.value, 10);
-            calculatePayment();
-        });
+<script>
+  const S = {
+    amt: 1000,
+    term: '48 Mois',
+    purpose: '',
+    first: '',
+    last: '',
+    phone: ''
+  };
 
-        termSlider.addEventListener("input", (e) => {
-            currentTerm = parseInt(e.target.value, 10);
-            calculatePayment();
-        });
+  function goTo(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo(0, 0);
+  }
 
-        const applyNow = () => {
-            // Save state in session storage
-            sessionStorage.setItem("loan_amount", currentAmount);
-            sessionStorage.setItem("loan_term", currentTerm);
-            sessionStorage.setItem("loan_monthly", currentMonthly.toFixed(2));
-            sessionStorage.setItem("loan_apr", currentApr.toFixed(1));
+  function calcUp() {
+    const a = +document.getElementById('rA').value;
+    const t = +document.getElementById('rT').value;
+    const r = 0.05 / 12;
+    const m = (a * r * Math.pow(1 + r, t)) / (Math.pow(1 + r, t) - 1);
+    const tot = m * t;
 
-            const bot = getBotName();
-            // Navigate using the bot prefix (or fallback to relative apply.html if hosted at root)
-            const isRoot = window.location.pathname === "/" || window.location.pathname === "/index.html";
-            window.location.href = isRoot ? "apply.html" : `/${bot}/apply.html`;
-        };
+    document.getElementById('aDisp').textContent = '$ ' + a.toLocaleString();
+    document.getElementById('tDisp').textContent = t + ' Mois';
+    document.getElementById('mOut').textContent = '$ ' + m.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 
-        applyBtn.addEventListener("click", applyNow);
+    const totEl = document.getElementById('totOut');
+    if (totEl) {
+      totEl.textContent = 'Total à rembourser: $ ' + tot.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + ' (Capital + Intérêts)';
+    }
 
-        // Run on initial load
-        calculatePayment();
-    </script>
+    document.getElementById('rA').style.setProperty('--pct', ((a - 1000) / (50000 - 1000) * 100).toFixed(2) + '%');
+    document.getElementById('rT').style.setProperty('--pct', ((t - 6) / (60 - 6) * 100).toFixed(1) + '%');
+  }
+
+  function normalizePhone(id) {
+    const el = document.getElementById(id);
+    if (el.value.startsWith('0')) {
+      const cursor = el.selectionStart;
+      el.value = el.value.substring(1);
+      el.setSelectionRange(Math.max(0, cursor - 1), Math.max(0, cursor - 1));
+    }
+  }
+
+  function showErr(id, msg) {
+    document.getElementById(id + 'Txt').textContent = msg;
+    document.getElementById(id).classList.add('show');
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function clearErr(id) {
+    document.getElementById(id).classList.remove('show');
+  }
+
+  function shakeField(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.style.borderColor = '#ef4444';
+    el.style.boxShadow = '0 0 0 3px rgba(239,68,68,0.15)';
+    setTimeout(() => { el.style.borderColor = ''; el.style.boxShadow = ''; }, 1800);
+  }
+
+  function toS2() {
+    const amt = document.getElementById('s1am').value;
+    const purpose = document.getElementById('s1pu').value.trim();
+    if (!amt || Number(amt) < 1000) {
+      showErr('s1Err', 'Le montant minimum pour ce prêt est de $ 1,000.');
+      shakeField('s1am');
+      return;
+    }
+    if (Number(amt) > 50000) {
+      showErr('s1Err', 'Le montant maximum pour ce prêt est de $ 50,000.');
+      shakeField('s1am');
+      return;
+    }
+    if (!purpose) {
+      showErr('s1Err', 'Veuillez préciser le motif de votre prêt.');
+      shakeField('s1pu');
+      return;
+    }
+    clearErr('s1Err');
+    S.amt = amt;
+    S.term = document.getElementById('s1te').value;
+    S.purpose = purpose;
+    goTo('page-step2');
+  }
+
+  function toS3() {
+    const first = document.getElementById('s2fi').value.trim();
+    const last = document.getElementById('s2la').value.trim();
+    const phone = document.getElementById('s2ph').value.trim();
+
+    if (!first) {
+      showErr('s2Err', 'Veuillez saisir votre prénom.');
+      shakeField('s2fi');
+      return;
+    }
+    if (!last) {
+      showErr('s2Err', 'Veuillez saisir votre nom de famille.');
+      shakeField('s2la');
+      return;
+    }
+    if (!phone || phone.length < 9) {
+      showErr('s2Err', 'Veuillez saisir un numéro de téléphone valide à 9 chiffres.');
+      shakeField('s2ph');
+      return;
+    }
+
+    clearErr('s2Err');
+    S.first = first;
+    S.last = last;
+    S.phone = phone;
+
+    document.getElementById('sA').textContent = '$ ' + Number(S.amt).toLocaleString();
+    document.getElementById('sT').textContent = S.term;
+    document.getElementById('sP').textContent = S.purpose || '—';
+    document.getElementById('sN').textContent = [S.first, S.last].filter(Boolean).join(' ') || '—';
+
+    goTo('page-step3');
+  }
+
+  function submitApp() {
+    const income = document.getElementById('s3in').value;
+    if (!income || Number(income) <= 0) {
+      showErr('s3Err', 'Veuillez préciser votre revenu annuel.');
+      shakeField('s3in');
+      return;
+    }
+    clearErr('s3Err');
+
+    const btn = document.querySelector('#page-step3 .btn-grad[onclick="submitApp()"]');
+    if (btn) { btn.disabled = true; btn.textContent = 'ENVOI EN COURS…'; }
+    document.getElementById('mSubmit').classList.add('show');
+
+    sessionStorage.setItem('loanApplicationSummary', JSON.stringify({
+      amt: S.amt,
+      term: S.term,
+      purpose: S.purpose,
+      applicantName: [S.first, S.last].filter(Boolean).join(' ')
+    }));
+
+    setTimeout(() => {
+      document.getElementById('mSubmit').classList.remove('show');
+      if (btn) { btn.disabled = false; btn.textContent = 'SOUMETTRE ➔'; }
+      goTo('page-submitted');
+      let c = 3;
+      document.getElementById('rdN').textContent = c;
+      const iv = setInterval(() => {
+        c--;
+        document.getElementById('rdN').textContent = c;
+        if (c <= 0) {
+          clearInterval(iv);
+          window.location.href = 'details.html';
+        }
+      }, 1000);
+    }, 1500);
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const liveApprovals = [
+      { number: '+243 97*****841', amount: '$ 1,000' },
+      { number: '+243 99*****375', amount: '$ 2,500' },
+      { number: '+243 97*****912', amount: '$ 5,000' },
+      { number: '+243 98*****458', amount: '$ 10,000' },
+      { number: '+243 97*****694', amount: '$ 15,000' },
+      { number: '+243 99*****231', amount: '$ 20,000' },
+      { number: '+243 97*****885', amount: '$ 30,000' },
+      { number: '+243 98*****406', amount: '$ 40,000' },
+      { number: '+243 99*****534', amount: '$ 50,000' }
+    ];
+
+    const popup = document.getElementById('popup');
+    const popupText = document.getElementById('popup-text');
+    const popupAvatar = document.getElementById('popup-avatar');
+    const landingPage = document.getElementById('page-landing');
+
+    if (!popup || !popupText || !popupAvatar || !landingPage) return;
+
+    let lastIndex = -1;
+
+    function displayPopup() {
+      if (!landingPage.classList.contains('active')) {
+        popup.classList.remove('show');
+        return;
+      }
+
+      let index;
+      do {
+        index = Math.floor(Math.random() * liveApprovals.length);
+      } while (index === lastIndex && liveApprovals.length > 1);
+
+      lastIndex = index;
+      const user = liveApprovals[index];
+      popupAvatar.textContent = user.number.substring(5, 7);
+      popupText.innerHTML = `<strong>${user.number}</strong> a reçu un prêt de <strong>${user.amount}</strong>`;
+
+      popup.classList.add('show');
+      setTimeout(() => { popup.classList.remove('show'); }, 2500);
+    }
+
+    setTimeout(displayPopup, 2000);
+    setInterval(displayPopup, 3500);
+  });
+
+  calcUp();
+</script>
 </body>
 </html>
